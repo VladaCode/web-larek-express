@@ -37,7 +37,7 @@ const createOrder = (req: Request, res: Response, next: NextFunction) => {
 
         // 5)генерируем UUID и возвращаем ответ
         const id = faker.string.uuid(); // создаёт уникальный идентификатор
-        return res.status(201).send({ id, total: calcTotal });
+        return res.status(200).send({ id, total: calcTotal });
       })
       // Любые неожиданные ошибки — в централизованный обработчик ошибок
       .catch(next)
