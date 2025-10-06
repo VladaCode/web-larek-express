@@ -15,10 +15,10 @@ const app = express();
 app.use(requestLogger); // лог всех запросов
 
 // настройка порта берём из переменных окружения или по умолчанию 3000
-const PORT = process.env.PORT || 3000;
+const { DB_ADDRESS = 'mongodb://127.0.0.1:27017/weblarek', PORT = 3000 } = process.env;
 
 // Подключаем MongoDB
-mongoose.connect('mongodb://127.0.0.1:27017/weblarek');
+mongoose.connect(DB_ADDRESS);
 
 // Подключаем middleware CORS, чтобы фронтенд мог обращаться к бэкенду
 app.use(cors());

@@ -1,6 +1,6 @@
 import { Router } from 'express'; // Импортируем Router из Express для создания изолированных маршрутов
 import { celebrate, Segments } from 'celebrate'; // Импортируем celebrate (валидация) и Segments (указываем, что валидируем BODY запроса)
-import orderSchema from '../middlewares/validators'; // схема валидации тела заказа (Joi)
+import { orderSchema } from '../middlewares/validators'; // схема валидации тела заказа (Joi)
 import createOrder from '../controllers/order'; // контроллер, который оформляет заказ
 
 const router = Router(); // Создаём изолированный роутер для /order

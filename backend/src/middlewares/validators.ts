@@ -1,7 +1,7 @@
 import { Joi } from 'celebrate';
 
 // Схема валидации заказа (POST /order)
-const orderSchema = Joi.object({
+export const orderSchema = Joi.object({
   payment: Joi.string().valid('card', 'online').required(), // метод оплаты: строго card или online, обязательное поле
   email: Joi.string().email().required(), // email должен быть валидным, обязательное поле
   phone: Joi.string().required(), // телефон — строка, обязательное поле
@@ -12,7 +12,7 @@ const orderSchema = Joi.object({
 });
 
 // Схема валидации товара (POST /product)
-const productSchema = Joi.object({
+export const productSchema = Joi.object({
   // название товара: строка, от 2 до 30 символов, обязательное
   title: Joi.string().min(2).max(30).required(),
   image: Joi.object({
@@ -23,5 +23,3 @@ const productSchema = Joi.object({
   description: Joi.string().allow('').optional(), // описание: строка, можно пустую строку, поле необязательное
   price: Joi.number().allow(null).optional(), // цена: число или null, поле необязательное
 });
-
-export default { orderSchema, productSchema };

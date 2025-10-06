@@ -31,12 +31,12 @@ export const createProducts = (
     title, image, category, description, price,
   })
     .then((product) => {
-      res.status(201).send({ data: product }); // если успех — возвращаем созданный товар
+      res.status(201).send(product); // если успех — возвращаем созданный товар
     })
     .catch((err) => {
       if (err instanceof MongooseError.ValidationError) {
-        next(new BadRequestError('Ошибка при создании товара')); // если нет возвращаем ошибку
+        return next(new BadRequestError('Ошибка при создании товара')); // если нет возвращаем ошибку
       }
-      next(err); // Любые неожиданные ошибки - в централизованный обработчик ошибок
+      return next(err); // Любые неожиданные ошибки - в централизованный обработчик ошибок
     });
 };
